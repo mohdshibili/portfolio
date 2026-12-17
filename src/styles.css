@@ -125,22 +125,7 @@ p {
   }
 }
 
-/* Skip link and focus */
-.skip {
-  position: fixed;
-  left: 16px;
-  top: -60px;
-  z-index: 200;
-  background: var(--accent);
-  color: var(--accent-ink);
-  padding: 12px 18px;
-  border-radius: var(--radius-s);
-  font-weight: 600;
-  text-decoration: none;
-}
-.skip:focus {
-  top: 16px;
-}
+/* Focus */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;

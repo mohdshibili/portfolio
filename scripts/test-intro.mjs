@@ -3,7 +3,7 @@ const out = process.argv[2]; const w = +(process.argv[3] ?? 1440), h = +(process
 const b = await puppeteer.launch({ executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", headless: true, userDataDir: path.join(os.tmpdir(), "chr-intro-" + Date.now()) });
 const p = await b.newPage(); await p.setViewport({ width: w, height: h, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: mobile ? 2 : 1 });
 await p.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: process.argv[6] ?? "no-preference" }]);
-await p.goto("http://localhost:5173/", { waitUntil: "domcontentloaded" });
+await p.goto(process.env.URL ?? "http://localhost:5173/", { waitUntil: "domcontentloaded" });
 await p.waitForFunction(() => document.body.classList.contains("is-entered"), { timeout: 20000 });
 const t0 = Date.now();
 const marks = [150, 700, 1300, 3200];
