@@ -233,6 +233,26 @@ export function Skills() {
 
 /* ------------------------------------------------------------ Credentials */
 
+/** A certificate preview that opens the original file in a new tab. */
+function CertCard({ href, thumb, org, title, date }: { href: string; thumb: string; org: string; title: string; date: string }) {
+  const kind = href.endsWith(".pdf") ? "PDF" : "Image";
+  return (
+    <a className="cert-card" href={href} target="_blank" rel="noreferrer" aria-label={`${org}, ${title} certificate (${kind}, opens in a new tab)`}>
+      <span className="cert-thumb">
+        <img src={thumb} alt="" loading="lazy" decoding="async" width="560" height="396" />
+        <span className="cert-open" aria-hidden="true">
+          <Arrow />
+        </span>
+      </span>
+      <span className="cert-meta">
+        <span className="cert-org">{org}</span>
+        <span className="cert-title">{title}</span>
+        <span className="cert-date mono">{date}</span>
+      </span>
+    </a>
+  );
+}
+
 export function Credentials() {
   const [langRef, inView] = useInView<HTMLDivElement>();
   return (
@@ -250,35 +270,27 @@ export function Credentials() {
               <span className="b-label">Job simulations</span>
               <span className="b-note">Forage virtual experience programmes</span>
             </div>
-            <ul className="sim-list">
+            <ul className="cert-cards cols-3">
               {simulations.map((s) => (
                 <li key={s.org}>
-                  <div className="sim-org">{s.org}</div>
-                  <div className="sim-body">
-                    <h3>{s.title}</h3>
-                    <p>{s.detail}</p>
-                  </div>
-                  <span className="sim-date mono">{s.date}</span>
+                  <CertCard href={s.cert.href} thumb={s.cert.thumb} org={s.org} title={s.title} date={s.date} />
                 </li>
               ))}
             </ul>
           </div>
 
           <div className="btile btile-light cred-certs">
-            <span className="b-label">Certifications</span>
-            <ul className="cert-list">
+            <div className="tile-top">
+              <span className="b-label">Certifications</span>
+            </div>
+            <ul className="cert-cards cols-4">
               {certifications.map((c) => (
                 <li key={c.title}>
-                  <div>
-                    <h3>{c.title}</h3>
-                    <p>{c.org}</p>
-                  </div>
-                  <span className="mono">{c.date}</span>
+                  <CertCard href={c.cert.href} thumb={c.cert.thumb} org={c.org} title={c.title} date={c.date} />
                 </li>
               ))}
             </ul>
           </div>
-
           <div className="btile btile-light cred-awards">
             <span className="b-label">Awards</span>
             <ul className="award-list">

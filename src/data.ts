@@ -136,7 +136,16 @@ export const projects: Project[] = [
     mock: "accamate",
   },
   {
-    no: "05", label: "AI agents", short: "Agents that prepare the books from a folder of documents, then audit them for errors and fraud.",
+    no: "05", label: "Live app", short: "AI contract review: upload a contract and get a plain-English risk report in about 60 seconds.",
+    title: "SignSafe",
+    kind: "AI contract review · Udyam-registered enterprise",
+    summary:
+      "Upload a PDF or DOCX contract and SignSafe flags risky clauses, missing protections and unusual terms in plain English, with a clause-by-clause breakdown and a risk score. Built for Indian SMEs, freelancers and individuals, and run as my Udyam-registered software services business.",
+    tags: ["AI", "Contract review", "SaaS"],
+    link: { href: "https://www.signsafe.in/", label: "Open SignSafe" },
+    mock: "signsafe",
+  },  {
+    no: "06", label: "AI agents", short: "Agents that prepare the books from a folder of documents, then audit them for errors and fraud.",
     title: "Agentic bookkeeping and audit",
     kind: "React UI on an adapted mini-harness agent framework",
     summary:
@@ -144,15 +153,6 @@ export const projects: Project[] = [
     tags: ["Agentic AI", "System prompts", "Fraud tests"],
     mock: "agents",
   },  {
-    no: "06", label: "Enterprise", short: "My Udyam-registered software services business, backed by AWS and Azure credits.",
-    title: "SignSafe",
-    kind: "Udyam-registered software services enterprise",
-    summary:
-      "A micro enterprise in programming and software services, registered in Kerala in September 2026. It holds AWS and Microsoft Azure startup credits.",
-    tags: ["Registration", "Compliance", "Cloud credits"],
-    mock: "signsafe",
-  },
-  {
     no: "07", label: "SaaS product", short: "Support agents that answer in Hinglish and Tanglish from a business's own documents.",
     title: "Multilingual AI support",
     kind: "Multi-tenant SaaS",
@@ -214,19 +214,25 @@ export const professionalSkills = [
 ];
 
 export const openTo = ["Audit", "Financial reporting", "Financial analysis", "Finance operations", "Audit technology"];
+// Certificate files live in public/certificates (made from source/ by scripts/make-certs.mjs)
+export type Cert = { href: string; thumb: string };
+const cert = (slug: string, ext: "pdf" | "webp"): Cert => ({
+  href: `/certificates/${slug}.${ext}`,
+  thumb: `/certificates/${slug}-thumb.webp`,
+});
+
 export const simulations = [
-  { org: "Goldman Sachs", title: "Internal Audit", date: "10 Sep 2026", detail: "Internal audit foundations; risk assessment in Global Banking and Markets." },
-  { org: "EY", title: "Audit", date: "13 Aug 2026", detail: "Understanding the business, sustainability reporting, significant accounts, control and substantive testing." },
-  { org: "Deloitte Australia", title: "Data Analytics", date: "10 Aug 2026", detail: "Data analysis and forensic technology." },
+  { org: "Goldman Sachs", title: "Internal Audit", date: "10 Sep 2026", detail: "Internal audit foundations; risk assessment in Global Banking and Markets.", cert: cert("goldman-sachs-internal-audit", "pdf") },
+  { org: "EY", title: "Audit", date: "13 Aug 2026", detail: "Understanding the business, sustainability reporting, significant accounts, control and substantive testing.", cert: cert("ey-audit", "pdf") },
+  { org: "Deloitte Australia", title: "Data Analytics", date: "10 Aug 2026", detail: "Data analysis and forensic technology.", cert: cert("deloitte-data-analytics", "pdf") },
 ];
 
 export const certifications = [
-  { title: "Pandas: Data Manipulation with Python", org: "Kaggle", date: "13 Aug 2026" },
-  { title: "AI Literacy Mission", org: "Qismat Foundation", date: "15 Aug 2026" },
-  { title: "AI For All: AI Appreciate", org: "Intel with CBSE, Digital India", date: "20 Oct 2025" },
-  { title: "AI For All: AI Aware", org: "Intel with CBSE, Digital India", date: "20 Oct 2025" },
+  { title: "Pandas: Data Manipulation with Python", org: "Kaggle", date: "13 Aug 2026", cert: cert("kaggle-pandas", "webp") },
+  { title: "AI Literacy Mission", org: "Qismat Foundation", date: "15 Aug 2026", cert: cert("ai-literacy-mission", "pdf") },
+  { title: "AI For All: AI Appreciate", org: "Intel with CBSE, Digital India", date: "20 Oct 2025", cert: cert("intel-ai-appreciate", "webp") },
+  { title: "AI For All: AI Aware", org: "Intel with CBSE, Digital India", date: "20 Oct 2025", cert: cert("intel-ai-aware", "webp") },
 ];
-
 export const awards = [
   { title: "Rajya Puraskar", detail: "State-level award, Bharat Scouts and Guides" },
   { title: "2nd place, sub-district coding competition, 2019", detail: "A KSRTC website in pure HTML and CSS, among about 20 entrants" },
