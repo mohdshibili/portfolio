@@ -1,0 +1,884 @@
+/* ---------- Projects: bento ---------- */
+.projects {
+  --tile-light: #e7e7e4;
+  --tile-light-2: #dcdcd8;
+  --ink-dark: #121212;
+  --muted-dark: #55554f;
+  --gap: 14px;
+  padding: 120px 0 140px;
+  background: var(--bg);
+}
+
+.tile {
+  position: relative;
+  border-radius: 28px;
+  padding: 32px;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+.tile-light {
+  background: var(--tile-light);
+  color: var(--ink-dark);
+}
+.tile-dark {
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(255, 255, 255, 0.06), transparent 60%),
+    #1b1b1b;
+  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+/* fine dotted ground on dark tiles */
+.tile-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000, transparent 85%);
+}
+
+/* Top block */
+.bento {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: var(--gap);
+  min-height: min(82vh, 720px);
+}
+.bento-title {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.bento-title .eyebrow {
+  position: absolute;
+  top: 30px;
+  left: 32px;
+  color: var(--muted-dark);
+}
+.bento-title .eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-dark);
+}
+.bento-title h2 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: clamp(40px, 4.6vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  max-width: 11ch;
+  margin: 0;
+  color: var(--ink-dark);
+}
+.bento-intro {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+.bento-intro p {
+  font-size: 17px;
+  line-height: 1.55;
+  color: #2c2c2a;
+  max-width: 40ch;
+  margin: 0;
+  padding-right: 64px;
+}
+.bento-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Pill buttons */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  border-radius: 999px;
+  font: 600 15px/1 var(--sans);
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s, color 0.25s;
+}
+.pill:hover {
+  transform: translateY(-2px);
+}
+.pill:active {
+  transform: translateY(0) scale(0.98);
+}
+.pill-dark {
+  background: var(--ink-dark);
+  color: #f2f2f2;
+  padding: 6px 6px 6px 22px;
+}
+.pill-arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--tile-light);
+  color: var(--ink-dark);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pill-arrow svg,
+.tile-go svg {
+  width: 18px;
+  height: 18px;
+}
+.pill-dark:hover .pill-arrow {
+  transform: rotate(45deg);
+}
+.pill-line {
+  padding: 0 22px;
+  color: var(--ink-dark);
+  border: 1.5px solid var(--ink-dark);
+}
+.pill-line:hover {
+  background: var(--ink-dark);
+  color: #f2f2f2;
+}
+.pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Featured tile */
+.bento-feature {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 32px 0;
+}
+.feature-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+.tile-no {
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  opacity: 0.8;
+}
+.tile-kind {
+  text-align: right;
+  opacity: 0.65;
+}
+.bento-feature h3 {
+  font: 600 clamp(26px, 2.4vw, 34px) / 1.08 var(--sans);
+  letter-spacing: -0.025em;
+  margin: 0 0 12px;
+  max-width: 16ch;
+}
+.feature-sum {
+  color: #bdbdbd;
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 52ch;
+  padding-left: 56px; /* clears the badge notch */
+}
+.feature-mock {
+  margin: 8px 0 0;
+  padding-left: 56px;
+}
+.feature-mock .mock {
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+}
+.feature-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: auto -32px 0;
+  padding: 26px 32px 30px 88px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.04), transparent);
+}
+.feature-stats dt {
+  font: 600 clamp(28px, 2.6vw, 40px) / 1 var(--sans);
+  letter-spacing: -0.03em;
+  color: #fafafa;
+}
+.feature-stats dd {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #9b9b9b;
+}
+
+/* Badge where the three tiles meet */
+.bento-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 168px;
+  height: 168px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--tile-light);
+  color: var(--ink-dark);
+  border: 16px solid var(--bg);
+  box-sizing: content-box;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+}
+.badge-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: badge-spin 22s linear infinite;
+}
+.badge-ring text {
+  font: 600 14.5px var(--sans);
+  letter-spacing: 0.06em;
+  fill: var(--ink-dark);
+  text-transform: uppercase;
+}
+.badge-star {
+  width: 46px;
+  height: 46px;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bento:hover .badge-star {
+  transform: rotate(90deg) scale(1.08);
+}
+@keyframes badge-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Lower grid */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  margin-top: var(--gap);
+}
+.grid-tile {
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+  text-decoration: none;
+}
+.grid-tile.span-2 {
+  grid-column: span 2;
+}
+.grid-tile.is-link:hover,
+.grid-tile:hover {
+  transform: translateY(-3px);
+}
+.grid-tile.tile-dark:hover {
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.8);
+}
+.grid-body {
+  display: grid;
+  gap: 22px;
+  flex: 1;
+}
+.grid-body.is-wide {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+.grid-copy {
+  display: flex;
+  flex-direction: column;
+}
+.grid-tile h3 {
+  font: 600 24px/1.12 var(--sans);
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+}
+.grid-copy p,
+.grid-cta p {
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0 0 18px;
+}
+.tile-dark .grid-copy p {
+  color: #bdbdbd;
+}
+.tile-light .grid-copy p,
+.grid-cta p {
+  color: #3a3a37;
+}
+.grid-tile .tags {
+  margin-top: auto;
+  padding-top: 0;
+}
+.tile-light .tags span {
+  border-color: rgba(0, 0, 0, 0.2);
+  color: #3a3a37;
+}
+.grid-mock .mock {
+  margin: 0;
+}
+.tile-light .mock {
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.45);
+  border-color: transparent;
+}
+
+/* Corner arrow on linked tiles */
+.tile-go {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ink-dark);
+  color: #f2f2f2;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tile-dark .tile-go {
+  background: var(--tile-light);
+  color: var(--ink-dark);
+}
+.is-link:hover .tile-go {
+  transform: rotate(45deg) scale(1.06);
+}
+
+/* CTA tile */
+.grid-cta {
+  justify-content: flex-end;
+  background:
+    radial-gradient(90% 70% at 0% 0%, rgba(255, 255, 255, 0.7), transparent 60%),
+    var(--tile-light-2);
+}
+.cta-k {
+  position: absolute;
+  top: 30px;
+  left: 32px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted-dark);
+}
+.grid-cta h3 {
+  font-size: 28px;
+  max-width: 13ch;
+}
+.grid-cta p {
+  max-width: 26ch;
+  padding-right: 56px;
+  margin: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .bento-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .grid-tile.span-2 {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 900px) {
+  .projects {
+    padding: 88px 0 96px;
+  }
+  .tile {
+    border-radius: 24px;
+    padding: 24px;
+  }
+  .bento {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    min-height: 0;
+  }
+  .bento-title,
+  .bento-intro,
+  .bento-feature {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .bento-title {
+    min-height: 240px;
+  }
+  .bento-title .eyebrow {
+    top: 22px;
+    left: 24px;
+  }
+  .bento-intro p {
+    padding-right: 0;
+  }
+  .bento-actions .pill {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+  .pill-line {
+    justify-content: center !important;
+  }
+  .bento-feature {
+    padding: 24px 24px 0;
+  }
+  .feature-sum,
+  .feature-mock {
+    padding-left: 0;
+  }
+  .feature-stats {
+    margin: 22px -24px 0;
+    padding: 22px 24px 24px;
+  }
+  /* Badge sits on the join between title and intro tiles */
+  .bento-badge {
+    left: auto;
+    right: 18px;
+    top: 240px;
+    width: 116px;
+    height: 116px;
+    border-width: 10px;
+    translate: 0 -50%;
+  }
+  .badge-ring text {
+    font-size: 16px;
+  }
+  .badge-star {
+    width: 32px;
+    height: 32px;
+  }
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .grid-tile.span-2 {
+    grid-column: auto;
+  }
+  .grid-body.is-wide {
+    grid-template-columns: 1fr;
+  }
+  .grid-tile {
+    min-height: 0;
+  }
+  .grid-cta {
+    min-height: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-ring {
+    animation: none;
+  }
+}
+
+/* Mock screens keep their own light text on any tile */
+.tile .mock {
+  color: #ededed;
+}
+.tile .mock .mock-q,
+.tile .mock .mock-table td {
+  color: #cfcfcf;
+}
+/* Stats: three columns sized to their numbers */
+.feature-stats {
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  column-gap: clamp(28px, 4vw, 56px);
+}
+/* Wide tiles: copy on the left, the mock settles to the bottom right */
+.grid-body.is-wide {
+  align-items: stretch;
+}
+.grid-body.is-wide .grid-mock {
+  align-self: end;
+}
+.grid-tile {
+  min-height: 340px;
+}
+/* Linked tiles leave room for the corner arrow */
+.grid-tile.is-link:not(.grid-cta) {
+  padding-bottom: 84px;
+}
+
+@media (max-width: 900px) {
+  /* Title tile has a fixed height so the badge always lands on its bottom edge */
+  .bento-title {
+    height: 280px;
+    min-height: 0;
+    justify-content: flex-start;
+    padding-top: 62px;
+  }
+  .bento-title h2 {
+    font-size: clamp(34px, 10vw, 44px);
+    max-width: 9.5ch;
+  }
+  .bento-badge {
+    top: 280px;
+  }
+  .bento-intro {
+    padding-top: 64px;
+  }
+  .feature-stats {
+    column-gap: 22px;
+  }
+  .feature-stats dt {
+    font-size: 26px;
+  }
+}
+.feature-stats dt,
+.tile .mock-pill {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .feature-stats dt { font-size: 22px; }
+  .feature-stats { column-gap: 18px; }
+}
+/* ---------- Tighter layout: no dead space ---------- */
+.bento {
+  min-height: 0;
+}
+.bento-title {
+  min-height: 260px;
+}
+.bento-title h2 {
+  margin-top: 40px;
+}
+/* Equal tiles; subgrid lines up head, title, summary, tags and mock across a row */
+.bento-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.grid-tile {
+  min-height: 0;
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-content: start;
+}
+.grid-tile .feature-head {
+  margin-bottom: 16px;
+}
+.grid-tile h3 {
+  margin: 0 0 10px;
+}
+.grid-sum {
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0 0 16px;
+}
+.tile-dark .grid-sum {
+  color: #bdbdbd;
+}
+.tile-light .grid-sum {
+  color: #3a3a37;
+}
+.grid-tile .tags {
+  margin: 0 0 18px;
+  padding: 0;
+  align-self: start;
+}
+.grid-tile .grid-mock {
+  align-self: end;
+}
+.grid-tile.is-link:not(.grid-cta) {
+  padding-bottom: 32px;
+}
+.grid-tile.is-link .tile-go {
+  top: 22px;
+  right: 22px;
+  bottom: auto;
+}
+.grid-tile.is-link .tile-kind {
+  padding-right: 58px;
+}
+
+/* Full-width closing band */
+.grid-cta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 32px;
+  margin-top: var(--gap);
+  padding: 34px 32px;
+  min-height: 0;
+  color: var(--ink-dark);
+  text-decoration: none;
+}
+.grid-cta .cta-k {
+  position: static;
+}
+.grid-cta h3 {
+  font: 600 clamp(24px, 2.4vw, 34px) / 1.1 var(--sans);
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+  margin: 0;
+}
+.grid-cta p {
+  max-width: 34ch;
+  padding: 0;
+  justify-self: end;
+}
+.grid-cta .tile-go {
+  position: static;
+  width: 56px;
+  height: 56px;
+}
+.grid-cta:hover {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 1100px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .bento-title {
+    min-height: 0;
+  }
+  .bento-title h2 {
+    margin-top: 0;
+  }
+  .bento-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grid-tile {
+    grid-row: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .grid-cta {
+    grid-template-columns: 1fr auto;
+    gap: 14px 20px;
+    padding: 26px 24px;
+  }
+  .grid-cta .cta-k {
+    grid-column: 1 / -1;
+  }
+  .grid-cta p {
+    grid-column: 1;
+    justify-self: start;
+  }
+  .grid-cta .tile-go {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+  }
+}
+/* ---------- Calmer tiles ---------- */
+.grid-tile {
+  grid-row: span 4;
+  min-height: 250px;
+  padding: 28px 28px 26px;
+}
+.grid-tile .feature-head {
+  margin-bottom: 40px;
+}
+.grid-tile h3 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+.grid-sum {
+  max-width: 34ch;
+  margin-bottom: 22px;
+}
+.grid-tile .tags {
+  align-self: end;
+  margin: 0;
+}
+.tile-kind {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.feature-sum {
+  font-size: 16px;
+  max-width: 40ch;
+}
+@media (max-width: 900px) {
+  .grid-tile {
+    min-height: 0;
+  }
+  .grid-tile .feature-head {
+    margin-bottom: 26px;
+  }
+  .grid-tile h3 {
+    font-size: 24px;
+  }
+}
+/* ---------- Badge never covers the featured tile's content ---------- */
+@media (min-width: 901px) {
+  .bento {
+    --badge: clamp(120px, 11vw, 168px);
+    --badge-border: clamp(12px, 1.1vw, 16px);
+  }
+  .bento-badge {
+    width: var(--badge);
+    height: var(--badge);
+    border-width: var(--badge-border);
+  }
+  /* Content in the featured tile starts after the badge's half, plus air */
+  .feature-sum,
+  .feature-mock {
+    padding-left: calc(var(--badge) / 2 + var(--badge-border) - 32px + 20px);
+  }
+  .feature-stats {
+    padding-left: calc(var(--badge) / 2 + var(--badge-border) + 20px);
+    column-gap: clamp(20px, 3vw, 56px);
+  }
+  .feature-stats dt {
+    font-size: clamp(24px, 2.4vw, 40px);
+  }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  .badge-ring text {
+    font-size: 16px;
+  }
+  .badge-star {
+    width: 34px;
+    height: 34px;
+  }
+  .tile {
+    padding: 26px;
+  }
+  .bento-feature {
+    padding: 26px 26px 0;
+  }
+  .feature-stats {
+    margin: auto -26px 0;
+  }
+}
+
+/* ---------- Compact projects on phones ---------- */
+@media (max-width: 900px) {
+  .projects {
+    padding: 64px 0 72px;
+    --gap: 10px;
+  }
+  .tile {
+    border-radius: 20px;
+    padding: 20px;
+  }
+  .bento-title {
+    height: 200px;
+    padding-top: 52px;
+  }
+  .bento-title .eyebrow {
+    top: 20px;
+    left: 20px;
+    font-size: 11px;
+  }
+  .bento-title h2 {
+    font-size: clamp(30px, 8.6vw, 38px);
+  }
+  .bento-badge {
+    top: 200px;
+    right: 14px;
+    width: 96px;
+    height: 96px;
+    border-width: 8px;
+  }
+  .badge-ring text {
+    font-size: 17px;
+  }
+  .badge-star {
+    width: 26px;
+    height: 26px;
+  }
+  .bento-intro {
+    padding-top: 50px;
+    gap: 18px;
+  }
+  .bento-intro p {
+    font-size: 15px;
+  }
+  .pill {
+    min-height: 46px;
+    font-size: 14px;
+  }
+  .pill-arrow {
+    width: 34px;
+    height: 34px;
+  }
+  .bento-feature {
+    padding: 20px 20px 0;
+  }
+  .bento-feature h3 {
+    font-size: 24px;
+  }
+  .feature-sum {
+    font-size: 14.5px;
+    margin-bottom: 0;
+  }
+  /* The spreadsheet mock is too dense for a phone; the numbers carry the story */
+  .feature-mock {
+    display: none;
+  }
+  .feature-stats {
+    margin: 20px -20px 0;
+    padding: 18px 20px 20px;
+  }
+  .feature-stats dt {
+    font-size: 22px;
+  }
+  .feature-stats dd {
+    font-size: 12px;
+    margin-top: 6px;
+  }
+  /* Project tiles become short rows */
+  .grid-tile {
+    padding: 18px 20px;
+  }
+  .grid-tile .feature-head {
+    margin-bottom: 14px;
+  }
+  .tile-no {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+  .tile-kind {
+    font-size: 11px;
+  }
+  .grid-tile h3 {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  .grid-sum {
+    font-size: 14px;
+    margin-bottom: 0;
+  }
+  .grid-tile .tags {
+    display: none;
+  }
+  .grid-tile.is-link .tile-go {
+    top: 14px;
+    right: 14px;
+    width: 38px;
+    height: 38px;
+  }
+  .grid-tile.is-link .tile-kind {
+    padding-right: 48px;
+  }
+  .grid-cta {
+    padding: 20px;
+  }
+  .grid-cta h3 {
+    font-size: 22px;
+  }
+  .grid-cta p {
+    font-size: 14px;
+  }
+  .grid-cta .tile-go {
+    width: 46px;
+    height: 46px;
+  }
+}

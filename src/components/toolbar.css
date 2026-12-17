@@ -1,0 +1,304 @@
+/* ---------- Floating pill toolbar ---------- */
+.tb {
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tb.is-hidden {
+  transform: translate3d(0, calc(-100% - 24px), 0);
+}
+.tb-bar {
+  position: relative;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(27, 27, 27, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 14px 40px -18px rgba(0, 0, 0, 0.8);
+  transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.tb.is-top .tb-bar {
+  background: rgba(27, 27, 27, 0.6);
+  box-shadow: none;
+}
+
+/* Home: dot + current section */
+.tb-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 16px 0 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #f2f2f2;
+  font: 600 14px/1 var(--sans);
+  transition: background-color 0.25s ease;
+}
+.tb-home:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.tb-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f2f2f2;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+}
+.tb-current {
+  min-width: 64px;
+}
+
+/* Links with the sliding highlight */
+.tb-links {
+  position: relative;
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tb-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+  opacity: 0;
+}
+.tb-links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 999px;
+  text-decoration: none;
+  font: 500 14px/1 var(--sans);
+  color: #9b9b9b;
+  transition: color 0.25s ease;
+}
+.tb-links a:hover,
+.tb-links a.is-active {
+  color: #f2f2f2;
+}
+
+/* Email */
+.tb-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px 0 18px;
+  border-radius: 999px;
+  background: #f2f2f2;
+  color: #121212;
+  text-decoration: none;
+  font: 600 14px/1 var(--sans);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tb-cta svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tb-cta:hover {
+  transform: translateY(-1px);
+}
+.tb-cta:hover svg {
+  transform: rotate(45deg);
+}
+
+/* Progress line along the bottom of the pill */
+.tb-progress {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: -1px;
+  height: 1px;
+  overflow: hidden;
+  border-radius: 1px;
+}
+.tb-progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.7));
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* Menu button (phones) */
+.tb-menu {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: #f2f2f2;
+  cursor: pointer;
+}
+.tb-menu span {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  height: 1.5px;
+  background: #121212;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tb-menu span:first-child {
+  top: 18px;
+}
+.tb-menu span:last-child {
+  top: 25px;
+}
+.tb-menu[aria-expanded="true"] span:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+.tb-menu[aria-expanded="true"] span:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+/* Full-screen sheet */
+.tb-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 96px 24px 32px;
+  background: #141414;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.tb.is-open .tb-sheet {
+  opacity: 1;
+  pointer-events: auto;
+}
+.tb-sheet-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tb-sheet-links li {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i) * 45ms);
+}
+.tb.is-open .tb-sheet-links li {
+  opacity: 1;
+  transform: none;
+}
+.tb-sheet-links a {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 16px 0;
+  text-decoration: none;
+  color: #f2f2f2;
+  font: 600 clamp(28px, 8vw, 40px) / 1.05 var(--sans);
+  letter-spacing: -0.03em;
+}
+.tb-sheet-links a .mono {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #7f7f7f;
+}
+.tb-sheet-links a.is-active .mono {
+  color: #f2f2f2;
+}
+.tb-sheet-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.tb-sheet-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #bdbdbd;
+  text-decoration: none;
+  font-size: 15px;
+}
+.tb-sheet-mail {
+  color: #f2f2f2 !important;
+  overflow-wrap: anywhere;
+}
+html.menu-open,
+html.menu-open body {
+  overflow: hidden;
+}
+
+/* ---------- Layouts ---------- */
+@media (max-width: 1080px) {
+  .tb-links a {
+    padding: 0 11px;
+  }
+}
+@media (max-width: 900px) {
+  .tb {
+    top: 10px;
+    padding: 0 12px;
+  }
+  .tb-bar {
+    width: 100%;
+    max-width: 520px;
+    justify-content: space-between;
+    padding: 5px 5px 5px 6px;
+  }
+  .tb-nav,
+  .tb-cta {
+    display: none;
+  }
+  .tb-menu {
+    display: block;
+  }
+  .tb.is-open .tb-bar {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  .tb.is-open .tb-progress {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb,
+  .tb-pill,
+  .tb-sheet,
+  .tb-sheet-links li {
+    transition: none;
+  }
+}
+
+/* Desktop: the highlighted link already names the section, so the home button is just the dot */
+@media (min-width: 901px) {
+  .tb-current {
+    display: none;
+  }
+  .tb-home {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+}

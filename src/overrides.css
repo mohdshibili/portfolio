@@ -1,0 +1,936 @@
+/* =====================================================================
+   Dark-only tiles. The old light tiles become a raised charcoal; the base
+   dark tiles keep their dotted ground. Loaded last, so it wins.
+   ===================================================================== */
+:root {
+  --raised: #252525;
+  --raised-2: #2c2c2c;
+  --raised-line: rgba(255, 255, 255, 0.1);
+  --on-raised: #f2f2f2;
+  --on-raised-muted: #a3a3a3;
+}
+
+/* Surfaces */
+.tile-light,
+.btile-light {
+  background: linear-gradient(180deg, var(--raised-2), var(--raised) 60%);
+  color: var(--on-raised);
+  border: 1px solid var(--raised-line);
+}
+.tile-light:hover,
+.btile-light:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Headings and text on raised tiles */
+.bento-title h2,
+.b-title,
+.grid-cta h3,
+.tile-light h3,
+.btile-light h3 {
+  color: var(--on-raised);
+}
+.b-eyebrow,
+.bento-title .eyebrow,
+.cta-k,
+.btile-light .b-label {
+  color: var(--on-raised-muted);
+}
+.bento-intro p,
+.about-copy p,
+.tile-light .grid-sum,
+.grid-cta p,
+.cert-list p,
+.cert-list .mono,
+.award-list p,
+.btile-light.stat dd,
+.facts dt {
+  color: var(--on-raised-muted);
+}
+.facts dd {
+  color: var(--on-raised);
+}
+.about-open,
+.facts div,
+.cert-list li {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Chips and tags on raised tiles */
+.chips-dark li,
+.tile-light .tags span {
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #d4d4d4;
+}
+.chips-dark li:hover {
+  background: #f2f2f2;
+  border-color: #f2f2f2;
+  color: #121212;
+}
+
+/* Buttons inside raised tiles: light pill, dark arrow */
+.pill-dark {
+  background: #f2f2f2;
+  color: #121212;
+}
+.pill-dark .pill-arrow {
+  background: #121212;
+  color: #f2f2f2;
+}
+.pill-line {
+  color: #f2f2f2;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.pill-line:hover {
+  background: #f2f2f2;
+  color: #121212;
+  border-color: #f2f2f2;
+}
+
+/* Corner arrows: one style everywhere */
+.tile-go,
+.tile-dark .tile-go {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f2f2f2;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.is-link:hover .tile-go {
+  background: #f2f2f2;
+  color: #121212;
+}
+
+/* Spinning badge */
+.bento-badge {
+  background: var(--raised-2);
+  color: var(--on-raised);
+}
+.badge-ring text {
+  fill: #d9d9d9;
+}
+
+/* Closing band */
+.grid-cta {
+  background: radial-gradient(90% 120% at 0% 0%, rgba(255, 255, 255, 0.07), transparent 60%), var(--raised);
+  border: 1px solid var(--raised-line);
+  color: var(--on-raised);
+}
+
+/* Award marks and the degree strip */
+.award-mark {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f2f2f2;
+}
+.edu-meter span {
+  background: #9a9a9a;
+  opacity: 0.6;
+}
+.edu-meter span:hover {
+  opacity: 1;
+}
+
+/* Soft light pill (LinkedIn) */
+.pill-light {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f2f2f2;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.pill-light .pill-arrow-dark {
+  background: #f2f2f2;
+  color: #121212;
+}
+
+/* Mock screens on raised tiles keep a quiet edge instead of a big shadow */
+.tile-light .mock {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+/* =====================================================================
+   Featured project: the stats strip no longer runs into the mock or the
+   tile border. The divider sits inside the padding.
+   ===================================================================== */
+.feature-mock {
+  margin-bottom: 28px;
+}
+.feature-stats {
+  margin: auto 0 0 !important;
+  padding: 22px 0 28px calc(var(--badge, 168px) / 2 + var(--badge-border, 16px) - 32px + 20px) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: none;
+}
+.bento-feature {
+  padding-bottom: 0;
+}
+
+/* =====================================================================
+   Phones: show less.
+   ===================================================================== */
+@media (max-width: 900px) {
+  .feature-stats {
+    padding: 18px 0 20px !important;
+  }
+
+  /* Hero: one sentence */
+  .hero-lede {
+    font-size: 16px;
+  }
+
+  /* About: one paragraph, no "now" detail line */
+  .about-copy p + p,
+  .now-text {
+    display: none;
+  }
+  .about-main {
+    gap: 20px;
+  }
+
+  /* ACCA: codes, bars and marks; names stay but smaller; fewer facts */
+  .facts div:nth-child(4) {
+    display: none;
+  }
+  .bar-name {
+    font-size: 12.5px;
+    color: #a9a9a9;
+  }
+  .chart-pass {
+    display: none;
+  }
+  .edu-school,
+  .edu-note {
+    display: none;
+  }
+  .results-edu h3 {
+    margin-bottom: 16px;
+  }
+
+  /* Projects: title and label only, plus the tile's one line */
+  .grid-tile .grid-sum {
+    font-size: 13.5px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Experience: shorter cards */
+  .tl-text {
+    display: none;
+  }
+  .tl-card {
+    padding: 14px 16px 16px;
+  }
+  .tl-card h3 {
+    margin: 0;
+  }
+
+  /* Skills: four chips per tile, no counts */
+  .skill-tile .chips li:nth-child(n + 5) {
+    display: none;
+  }
+  .skill-count {
+    display: none;
+  }
+
+  /* Credentials: titles and dates only */
+  .sim-body p,
+  .cert-list p,
+  .award-list p,
+  .b-note {
+    display: none;
+  }
+  .sim-list li {
+    padding: 12px 0;
+  }
+  .cert-list li {
+    padding: 11px 0;
+  }
+  .award-list {
+    gap: 12px;
+  }
+  .award-mark {
+    width: 36px;
+    height: 36px;
+  }
+  .award-list h3 {
+    margin-top: 8px;
+  }
+}
+
+.bento-title .eyebrow::before {
+  background: currentColor;
+}
+
+@media (max-width: 900px) {
+  /* About */
+  .about-open {
+    display: none;
+  }
+  .about-now {
+    gap: 0;
+  }
+  .about-now .now-org {
+    margin: 0;
+  }
+  .stat {
+    min-height: 0;
+    padding: 16px 18px;
+    gap: 10px;
+  }
+  .stat dt {
+    font-size: 30px;
+  }
+  .stat dd {
+    font-size: 13px;
+  }
+
+  /* Credentials */
+  .cert-list li:nth-child(n + 3) {
+    display: none;
+  }
+  .lang-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 20px;
+  }
+  .lang-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin: 0;
+  }
+  .lang-row h3 {
+    font-size: 16px;
+  }
+  .lang-track {
+    display: none;
+  }
+}
+/* No pass-mark tick on the ACCA bars */
+.bar-track::after {
+  display: none;
+}
+
+/* ---------- Cursor lens over text ----------
+   The ring fills with white; with mix-blend-mode: difference it inverts
+   whatever is under it, so letters read dark inside a bright disc.
+   Fixed size: --lens. */
+.cursor {
+  --lens: 80px; /* fixed lens size */
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.45s cubic-bezier(0.22, 1, 0.36, 1), top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease, border-color 0.35s ease, scale 0.18s ease;
+}
+.cursor.is-text {
+  width: var(--lens);
+  height: var(--lens);
+  left: calc(var(--lens) / -2);
+  top: calc(var(--lens) / -2);
+  background: #f2f2f2;
+  border-color: transparent;
+}
+/* ---------- Performance ---------- */
+/* Fade is now drawn inside the canvas; a CSS mask on a redrawing canvas costs a composite every frame */
+.hero-portrait {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+/* Hero entrance on the compositor (opacity + transform), staggered by --d */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+}
+body.is-entered [data-enter] {
+  animation: enter-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+/* No blur behind the nav: a backdrop blur is re-rendered on every scroll frame */
+.nav.is-scrolled {
+  background: rgba(20, 20, 20, 0.94);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.nav {
+  transition: background-color 0.3s, border-color 0.3s;
+}
+/* Keep the cursor ring on its own layer and out of page layout */
+.cursor {
+  will-change: transform;
+  contain: layout style;
+}
+
+/* ---------- One fixed cursor size everywhere ----------
+   --cursor matches the opening the cursor parts in the ASCII portrait.
+   Change this one value to resize the ring in every state. States now differ
+   only in fill, never in size. */
+.cursor,
+.cursor.is-link,
+.cursor.is-text {
+  --cursor: 48px;
+  width: var(--cursor);
+  height: var(--cursor);
+  left: calc(var(--cursor) / -2);
+  top: calc(var(--cursor) / -2);
+  transition: background-color 0.3s ease, border-color 0.3s ease, scale 0.18s ease;
+}/* No size change on click: one ring only, always the same size */
+.cursor.is-down {
+  scale: 1;
+}
+/* ---------- Contact and footer ---------- */
+.contact-go {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .contact {
+    min-height: 0;
+    padding: 72px 0 calc(20px + env(safe-area-inset-bottom));
+    justify-content: flex-start;
+    gap: 36px;
+  }
+  .contact-title {
+    font-size: clamp(34px, 10vw, 44px);
+    margin-bottom: 24px;
+  }
+
+  /* Email: one big tap target */
+  .contact-mail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 12px;
+    padding: 14px 14px 14px 18px;
+    min-height: 64px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    background: #f2f2f2;
+    color: #121212;
+    font: 500 clamp(15px, 4.6vw, 19px) / 1.2 var(--sans);
+    letter-spacing: -0.01em;
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+  .contact-go {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #121212;
+    color: #f2f2f2;
+  }
+  .contact-go svg {
+    width: 17px;
+    height: 17px;
+  }
+  .contact-mail:active {
+    transform: scale(0.99);
+  }
+
+  /* Details: 2 x 2 tiles */
+  .contact-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .contact-list li {
+    gap: 6px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    background: #1b1b1b;
+  }
+  .contact-list li > .muted {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .contact-list a,
+  .contact-list li > span:last-child {
+    min-height: 0;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+  .contact-list a {
+    min-height: 28px;
+  }
+
+  /* Footer: one quiet row */
+  .footer {
+    margin-top: 0;
+    padding-top: 16px;
+    flex-wrap: nowrap;
+    font-size: 13px;
+  }
+  .footer .muted {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .contact-list {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 900px) {
+  /* Email stays on one line and scales with the screen instead of breaking mid-word */
+  .contact-mail {
+    font-size: clamp(12px, 4.1vw, 17px);
+  }
+  .contact-mail > span:first-child {
+    min-width: 0;
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+  /* Tile text sits at the top of its tile */
+  .contact-list li {
+    align-content: start;
+  }
+  .contact-list a {
+    align-items: flex-start;
+    min-height: 0;
+    padding: 4px 0;
+  }
+}
+/* Very small phones: the email gets the whole tile */
+@media (max-width: 360px) {
+  .contact-go {
+    display: none;
+  }
+  .contact-mail {
+    padding-right: 18px;
+  }
+}
+/* =====================================================================
+   Contact and footer, desktop
+   ===================================================================== */
+@media (min-width: 901px) {
+  .contact {
+    min-height: 0;
+    padding: 140px 0 28px;
+    justify-content: flex-start;
+    gap: 56px;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  /* Main tile: heading and the email button */
+  .contact-main {
+    grid-column: 1 / span 8;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    min-height: 440px;
+    padding: 44px;
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(180deg, #2c2c2c, #252525 60%);
+  }
+  .contact-main .eyebrow {
+    margin: 0;
+    color: #a3a3a3;
+  }
+  .contact-title {
+    font-size: clamp(40px, 4.6vw, 72px);
+    max-width: none;
+    margin: 0;
+    color: #f2f2f2;
+  }
+  .contact-mail {
+    align-self: flex-start;
+    margin: auto 0 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 8px 8px 26px;
+    min-height: 60px;
+    border: 0;
+    border-radius: 999px;
+    background: #f2f2f2;
+    color: #121212;
+    font: 600 clamp(16px, 1.5vw, 20px) / 1 var(--sans);
+    letter-spacing: -0.01em;
+    word-break: normal;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .contact-mail:hover {
+    transform: translateY(-2px);
+    border-color: transparent;
+  }
+  .contact-mail:active {
+    transform: translateY(0) scale(0.99);
+  }
+  .contact-go {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #121212;
+    color: #f2f2f2;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .contact-go svg {
+    width: 18px;
+    height: 18px;
+  }
+  .contact-mail:hover .contact-go {
+    transform: rotate(45deg);
+  }
+
+  /* Details tile */
+  .contact-list {
+    grid-column: 9 / span 4;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 28px;
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: #1b1b1b;
+  }
+  .contact-list li {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 18px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .contact-list li:first-child {
+    border-top: 0;
+  }
+  .contact-list li > .muted {
+    font: 500 11.5px/1 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #8a8a8a;
+  }
+  .contact-list a,
+  .contact-list li > span:last-child {
+    font-size: 18px;
+    color: #f2f2f2;
+    min-height: 0;
+  }
+  .contact-list a {
+    align-self: flex-start;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.3s ease;
+  }
+  .contact-list a:hover {
+    color: #f2f2f2;
+    background-size: 100% 1px;
+  }
+
+  /* Footer */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 14px;
+  }
+  .footer-copy {
+    color: #a3a3a3;
+  }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .contact-main {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+  .contact-list {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+  }
+  .contact-list li:nth-child(2) {
+    border-top: 0;
+  }
+}
+@media (min-width: 901px) {
+  .contact-title em {
+    display: block;
+  }
+}
+
+/* ---------- Back to top (footer) ---------- */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  background: none;
+  color: #f2f2f2;
+  font-weight: 600;
+  text-decoration: none;
+}
+.footer-top-go {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f2f2f2;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease;
+}
+.footer-top-go svg {
+  width: 18px;
+  height: 18px;
+}
+.footer-top:hover .footer-top-go {
+  transform: translateY(-3px);
+  background: #f2f2f2;
+  color: #121212;
+}
+@media (max-width: 900px) {
+  /* Phones: just the round button; the label stays for screen readers */
+  .footer-top-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+/* =====================================================================
+   Hero copy
+   ===================================================================== */
+.hero {
+  padding: 104px 0 48px;
+}
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Current role as a live status chip */
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 28px;
+  padding: 8px 14px 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #1b1b1b;
+  font: 500 13.5px/1 var(--sans);
+  color: #bdbdbd;
+}
+.hero-status b {
+  font-weight: 600;
+  color: #f2f2f2;
+}
+.hero-status-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f2f2f2;
+}
+.hero-status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  animation: status-ping 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes status-ping {
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  80%,
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* Name: tighter, the M in solid light italic instead of a fading gradient */
+.hero-title {
+  font-size: clamp(56px, 8.2vw, 128px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  margin: 0 0 28px;
+}
+.hero-title em {
+  color: #8f8f8f;
+  -webkit-text-fill-color: currentColor;
+  background: none;
+}
+
+.hero-lede {
+  max-width: 40ch;
+  margin: 0 0 32px;
+  font-size: clamp(17px, 1.35vw, 19px);
+  line-height: 1.6;
+  color: #a9a9a9;
+}
+
+/* Buttons: pills with a round icon, matching the rest of the site */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 44px;
+}
+.hbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 54px;
+  padding: 6px 6px 6px 22px;
+  border-radius: 999px;
+  font: 600 15px/1 var(--sans);
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease;
+}
+.hbtn:hover {
+  transform: translateY(-2px);
+}
+.hbtn:active {
+  transform: translateY(0) scale(0.98);
+}
+.hbtn-ico {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hbtn-ico svg {
+  width: 17px;
+  height: 17px;
+}
+.hbtn-solid {
+  background: #f2f2f2;
+  color: #121212;
+}
+.hbtn-solid .hbtn-ico {
+  background: #121212;
+  color: #f2f2f2;
+}
+.hbtn-solid:hover .hbtn-ico {
+  transform: rotate(45deg);
+}
+.hbtn-line {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f2f2f2;
+}
+.hbtn-line .hbtn-ico {
+  background: rgba(255, 255, 255, 0.08);
+}
+.hbtn-line:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.hbtn-line:hover .hbtn-ico {
+  transform: translateY(3px);
+}
+
+/* Three quick facts in place of the old footer line */
+.hero-facts {
+  display: flex;
+  gap: 0;
+  margin: 0;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.hero-facts div {
+  padding-right: 28px;
+  margin-right: 28px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+.hero-facts div:last-child {
+  border-right: 0;
+  margin-right: 0;
+  padding-right: 0;
+}
+.hero-facts dt {
+  margin-bottom: 6px;
+  font: 500 11px/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #7f7f7f;
+}
+.hero-facts dd {
+  margin: 0;
+  font: 500 15px/1.2 var(--sans);
+  color: #e6e6e6;
+  white-space: nowrap;
+}
+
+@media (max-width: 1180px) and (min-width: 901px) {
+  .hero-facts div {
+    padding-right: 18px;
+    margin-right: 18px;
+  }
+  .hero-facts dd {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 84px 0 40px;
+  }
+  .hero-status {
+    margin-bottom: 20px;
+    font-size: 13px;
+  }
+  .hero-title {
+    font-size: clamp(46px, 14vw, 64px);
+    margin-bottom: 20px;
+  }
+  .hero-lede {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+  .hero-actions {
+    width: 100%;
+    margin-bottom: 28px;
+  }
+  .hbtn {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+  .hero-facts {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .hero-facts div {
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+  .hero-facts div:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-status-dot::after {
+    animation: none;
+    opacity: 0;
+  }
+}

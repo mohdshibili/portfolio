@@ -1,0 +1,7 @@
+node_modules
+dist
+.taste-skill
+*.log
+
+# Original photos (not needed to build; keeps the full photo out of the public repo)
+source/

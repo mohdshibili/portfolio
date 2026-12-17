@@ -1,0 +1,16 @@
+﻿import puppeteer from "puppeteer-core"; import os from "node:os"; import path from "node:path";
+const b = await puppeteer.launch({ executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", headless: true, userDataDir: path.join(os.tmpdir(), "chr-cl2-" + Date.now()) });
+const p = await b.newPage(); await p.setViewport({ width: 1440, height: 900 });
+await p.goto("http://localhost:5173/", { waitUntil: "networkidle0" });
+await p.waitForFunction(() => document.body.classList.contains("is-entered")); await new Promise((r) => setTimeout(r, 1500));
+const snap = () => p.evaluate(() => [...document.querySelectorAll("body *")].map((e) => { const s = getComputedStyle(e); const r = e.getBoundingClientRect(); return `${e.tagName}.${[...e.classList].join(".")}|${s.opacity}|${s.visibility}|${s.display}|${Math.round(r.width)}x${Math.round(r.height)}|${s.outlineStyle}|${s.boxShadow.slice(0,30)}|${s.backgroundColor}`; }));
+await p.mouse.move(700, 780); await new Promise((r) => setTimeout(r, 600));
+const a = await snap();
+await p.mouse.down(); await new Promise((r) => setTimeout(r, 300));
+const d = await snap();
+await p.mouse.up(); await new Promise((r) => setTimeout(r, 600));
+const u = await snap();
+const diff = (x, y) => x.map((v, i) => (v !== y[i] ? `${v}  =>  ${y[i]}` : null)).filter(Boolean);
+console.log("DOWN:\n" + diff(a, d).join("\n")); console.log("AFTER UP:\n" + diff(a, u).join("\n"));
+console.log("count", a.length, d.length, u.length);
+await b.close();
