@@ -3,6 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -14,17 +17,10 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@imgly/background-removal-node": "^1.4.5",
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.7.0",
-    "puppeteer-core": "^26.2.0",
     "typescript": "^5.9.3",
     "vite": "^5.4.21"
-  },
-  "allowScripts": {
-    "sharp@0.32.6": true,
-    "sharp@0.35.6": true,
-    "onnxruntime-node@1.17.3": true
   }
 }

@@ -1,0 +1,14 @@
+{
+  "name": "portfolio-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Local tools: portrait cut-out, screenshots and performance checks. Not used by the site build.",
+  "dependencies": {
+    "@imgly/background-removal-node": "^1.4.5",
+    "puppeteer-core": "^26.2.0"
+  },
+  "allowScripts": {
+    "onnxruntime-node@1.17.3": true,
+    "sharp@0.32.6": true
+  }
+}
