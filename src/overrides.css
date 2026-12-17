@@ -1207,3 +1207,7 @@ body.is-entered [data-enter] {
     animation: none;
   }
 }
+/* Reserve the scrollbar's width so the layout never shifts when it appears */
+html {
+  scrollbar-gutter: stable;
+}

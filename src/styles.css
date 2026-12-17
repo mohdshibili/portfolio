@@ -43,9 +43,6 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-body:not(.is-entered) {
-  overflow: hidden;
-}
 img {
   max-width: 100%;
   display: block;

@@ -305,13 +305,17 @@ export default function AsciiPortrait() {
     }
 
     /** A slow diagonal light band over the glyphs only (source-atop). */
+    let sweepFrom = -1; // fades the light band in after the intro, so it never pops in
     function drawSweep(t: number) {
       if (reduced) return;
+      if (sweepFrom < 0) sweepFrom = t;
+      const fadeIn = Math.min(1, (t - sweepFrom) / 1.2);
+      if (fadeIn <= 0) return;
       const span = W + H;
       const pos = ((t * 0.09) % 1.6) * span - span * 0.3;
       const grad = ctx.createLinearGradient((pos - 80) * dpr, 0, (pos + 80) * dpr, H * 0.6 * dpr);
       grad.addColorStop(0, "rgba(255,255,255,0)");
-      grad.addColorStop(0.5, "rgba(255,255,255,0.22)");
+      grad.addColorStop(0.5, `rgba(255,255,255,${0.22 * fadeIn})`);
       grad.addColorStop(1, "rgba(255,255,255,0)");
       ctx.globalCompositeOperation = "source-atop";
       ctx.fillStyle = grad;
@@ -324,11 +328,19 @@ export default function AsciiPortrait() {
       const c = document.createElement("canvas");
       c.setAttribute("aria-hidden", "true");
       c.className = "ascii-intro";
-      const vw = window.innerWidth, vh = window.innerHeight;
+      const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+      c.style.width = vw + "px";
+      c.style.height = vh + "px";
       c.width = Math.round(vw * dpr);
       c.height = Math.round(vh * dpr);
       // Inside the hero, so the hero's text can sit above it
       (wrap.closest(".hero") ?? document.body).appendChild(c);
+      intro = { c, g: c.getContext("2d")!, ...seedIntro(), t0: now };
+    }
+
+    /** Random start points (viewport space, relative to the portrait) and delays, one per glyph. */
+    function seedIntro() {
+      const vw = window.innerWidth, vh = window.innerHeight;
       const r = wrap.getBoundingClientRect();
       const sx = new Float32Array(n), sy = new Float32Array(n), d = new Float32Array(n), spin = new Float32Array(n);
       for (let k = 0; k < n; k++) {
@@ -339,7 +351,7 @@ export default function AsciiPortrait() {
         d[k] = (by[k] / H) * 0.32 + Math.random() * 0.28;
         spin[k] = (Math.random() - 0.5) * 2;
       }
-      intro = { c, g: c.getContext("2d")!, sx, sy, d, spin, t0: now };
+      return { sx, sy, d, spin };
     }
 
     /** Draws one intro frame. Returns true when every glyph has landed. */
@@ -354,7 +366,9 @@ export default function AsciiPortrait() {
         // Each glyph flies over 40% of the timeline after its own delay, easing out
         const local = Math.min(1, Math.max(0, (T - d[k]) / 0.4));
         const e = 1 - Math.pow(1 - local, 4);
-        const tx = bx[k] + cw / 2, ty = by[k] + ch / 2;
+        const ry0 = by[k] / H;
+        const depth = Math.pow(1 - ry0, 1.4);
+        const tx = bx[k] + cw / 2 + lean.x * cw * 3 * depth, ty = by[k] + ch / 2 + lean.y * cw * 1.4 * depth;
         // Slight arc so paths curve instead of flying straight
         const arc = Math.sin(e * Math.PI) * intro.spin[k] * cw * 14;
         const x = sx[k] + (tx - sx[k]) * e + arc;
@@ -380,7 +394,17 @@ export default function AsciiPortrait() {
 
       // Intro runs first, on its own canvas; the portrait canvas stays empty meanwhile
       if (!introDone && revealStart >= 0) {
-        if (!intro) startIntro(now);
+        lean.x += (lean.tx - lean.x) * 0.05;
+        lean.y += (lean.ty - lean.y) * 0.05;
+        if (!intro) {
+          // Wait until the box matches the grid it was built for (aspect ratio applied)
+          const r = wrap.getBoundingClientRect();
+          if (Math.abs(r.width - W) > 0.5 || Math.abs(r.height - H) > 0.5) {
+            build();
+            measureRect();
+          }
+          startIntro(now);
+        }
         if (!drawIntro(now)) {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
           raf = requestAnimationFrame(frame);
@@ -389,6 +413,15 @@ export default function AsciiPortrait() {
         intro!.c.remove();
         intro = null;
         introDone = true;
+        // Start every spring at rest on the leaned position the intro landed on, so nothing moves
+        for (let k = 0; k < n; k++) {
+          const depth = Math.pow(1 - by[k] / H, 1.4);
+          ox[k] = lean.x * cw * 3 * depth;
+          oy[k] = lean.y * cw * 1.4 * depth;
+          vx[k] = 0;
+          vy[k] = 0;
+          glow[k] = 0;
+        }
         revealStart = now - 2000; // skip the old top-to-bottom reveal
         lastMoving = true;
       }
@@ -467,7 +500,15 @@ export default function AsciiPortrait() {
       wrap.addEventListener("pointercancel", onLeave);
     }
 
-    const ro = new ResizeObserver(() => { build(); measureRect(); cacheValid = false; lastMoving = true; kick(); });
+    const ro = new ResizeObserver(() => {
+      build();
+      measureRect();
+      cacheValid = false;
+      lastMoving = true;
+      // The grid changed: give the flying glyphs the new targets, keep the timing
+      if (intro) Object.assign(intro, seedIntro());
+      kick();
+    });
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) measureRect(); kick(); });
     const mo = new MutationObserver(kick);
 
