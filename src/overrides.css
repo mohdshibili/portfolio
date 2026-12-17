@@ -1154,3 +1154,21 @@ body.is-entered [data-enter] {
     padding-right: 22px;
   }
 }
+
+/* ASCII intro: full-screen layer the portrait's glyphs fly in on */
+.ascii-intro {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+}
+.hero {
+  isolation: isolate;
+}
+/* Hero text stays readable above the flying glyphs */
+.hero-copy {
+  position: relative;
+  z-index: 3;
+}

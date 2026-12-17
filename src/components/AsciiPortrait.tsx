@@ -95,6 +95,11 @@ export default function AsciiPortrait() {
     // Click ripples: centre and start time
     const ripples: { x: number; y: number; t0: number }[] = [];
     let revealStart = -1;
+    // Intro: glyphs scatter across the whole screen and fly into the portrait.
+    // Drawn on a fixed full-screen canvas so they are not clipped by the portrait's box.
+    const INTRO_MS = 2100;
+    let intro: { c: HTMLCanvasElement; g: CanvasRenderingContext2D; sx: Float32Array; sy: Float32Array; d: Float32Array; spin: Float32Array; t0: number } | null = null;
+    let introDone = reduced;
 
     function prepare(img: HTMLImageElement) {
       // Read alpha at a modest size to find the crop quickly
@@ -314,11 +319,83 @@ export default function AsciiPortrait() {
       ctx.globalCompositeOperation = "source-over";
     }
 
+    /** Starts the fly-in: random start points over the viewport, staggered delays. */
+    function startIntro(now: number) {
+      const c = document.createElement("canvas");
+      c.setAttribute("aria-hidden", "true");
+      c.className = "ascii-intro";
+      const vw = window.innerWidth, vh = window.innerHeight;
+      c.width = Math.round(vw * dpr);
+      c.height = Math.round(vh * dpr);
+      // Inside the hero, so the hero's text can sit above it
+      (wrap.closest(".hero") ?? document.body).appendChild(c);
+      const r = wrap.getBoundingClientRect();
+      const sx = new Float32Array(n), sy = new Float32Array(n), d = new Float32Array(n), spin = new Float32Array(n);
+      for (let k = 0; k < n; k++) {
+        // Start anywhere on the screen, a little past the edges too
+        sx[k] = Math.random() * vw * 1.2 - vw * 0.1 - r.left;
+        sy[k] = Math.random() * vh * 1.2 - vh * 0.1 - r.top;
+        // Top rows settle first; a little randomness keeps it organic
+        d[k] = (by[k] / H) * 0.32 + Math.random() * 0.28;
+        spin[k] = (Math.random() - 0.5) * 2;
+      }
+      intro = { c, g: c.getContext("2d")!, sx, sy, d, spin, t0: now };
+    }
+
+    /** Draws one intro frame. Returns true when every glyph has landed. */
+    function drawIntro(now: number) {
+      if (!intro || !atlas) return true;
+      const { c, g, sx, sy, d, t0 } = intro;
+      const r = wrap.getBoundingClientRect();
+      const T = (now - t0) / INTRO_MS;
+      const last = RAMP.length - 1;
+      g.clearRect(0, 0, c.width, c.height);
+      for (let k = 0; k < n; k++) {
+        // Each glyph flies over 40% of the timeline after its own delay, easing out
+        const local = Math.min(1, Math.max(0, (T - d[k]) / 0.4));
+        const e = 1 - Math.pow(1 - local, 4);
+        const tx = bx[k] + cw / 2, ty = by[k] + ch / 2;
+        // Slight arc so paths curve instead of flying straight
+        const arc = Math.sin(e * Math.PI) * intro.spin[k] * cw * 14;
+        const x = sx[k] + (tx - sx[k]) * e + arc;
+        const y = sy[k] + (ty - sy[k]) * e;
+        const ry = by[k] / H;
+        const fade = ry > 0.84 ? Math.max(0, 1 - (ry - 0.84) / 0.16) : 1;
+        // While flying, glyphs cycle through the ramp; they land on their real character
+        const li = local < 1 ? 1 + ((k + Math.floor(now / 70)) % last) : level[k];
+        const s = 1 + (1 - e) * 0.6;
+        const dw = (gw / dpr) * s, dh = (gh / dpr) * s;
+        g.globalAlpha = (0.25 + 0.75 * Math.min(1, local * 3 + 0.15)) * (0.28 + base[k] * 0.72) * fade;
+        g.drawImage(atlas, li * gw, 0, gw, gh, (r.left + x - dw / 2) * dpr, (r.top + y - dh / 2) * dpr, dw * dpr, dh * dpr);
+      }
+      g.globalAlpha = 1;
+      return T >= 1 + 0.02;
+    }
+
     function frame(now: number) {
       raf = 0;
       if (disposed || !atlas) return;
       const t = now / 1000;
       if (revealStart < 0 && document.body.classList.contains("is-entered")) revealStart = now;
+
+      // Intro runs first, on its own canvas; the portrait canvas stays empty meanwhile
+      if (!introDone && revealStart >= 0) {
+        if (!intro) startIntro(now);
+        if (!drawIntro(now)) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          raf = requestAnimationFrame(frame);
+          return;
+        }
+        intro!.c.remove();
+        intro = null;
+        introDone = true;
+        revealStart = now - 2000; // skip the old top-to-bottom reveal
+        lastMoving = true;
+      }
+      if (!introDone) {
+        if (visible) raf = requestAnimationFrame(frame);
+        return;
+      }
       const rev = revealStart < 0 ? 0 : reduced ? 2 : Math.min(2, (now - revealStart) / 1000);
 
       p.x += (p.tx - p.x) * 0.16;
@@ -413,6 +490,7 @@ export default function AsciiPortrait() {
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
+      intro?.c.remove();
       ro.disconnect();
       io.disconnect();
       mo.disconnect();
