@@ -5,3 +5,4 @@ dist
 
 # Original photos (not needed to build; keeps the full photo out of the public repo)
 source/
+*.tsbuildinfo
