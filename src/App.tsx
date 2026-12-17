@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Lenis from "lenis";
-import { Cursor, Loader } from "./components/Chrome";
+import { Cursor } from "./components/Chrome";
 import Toolbar from "./components/Toolbar";
 import { Contact, Experience, Hero } from "./components/Sections";
 import { About, Credentials, Results, Skills } from "./components/Bento";
@@ -9,20 +9,19 @@ import Projects from "./components/Projects";
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function App() {
-  const [fontsReady, setFontsReady] = useState(false);
   const [entered, setEntered] = useState(false);
 
-  // Wait for the web fonts, but never longer than 1.2 s on a slow network
+  // Start once the web fonts are in (no loading screen), but never wait longer than 0.8 s
   useEffect(() => {
     let done = false;
     const finish = () => {
       if (!done) {
         done = true;
-        setFontsReady(true);
+        setEntered(true);
       }
     };
     document.fonts.ready.then(finish);
-    const t = setTimeout(finish, 1200);
+    const t = setTimeout(finish, 800);
     return () => clearTimeout(t);
   }, []);
 
@@ -40,11 +39,8 @@ export default function App() {
     document.body.classList.add("is-entered");
   }, [entered]);
 
-  const onDone = useCallback(() => setEntered(true), []);
-
   return (
     <>
-      <Loader ready={fontsReady} onDone={onDone} />
       <Cursor />
       <Toolbar />
       <main id="main">

@@ -1,45 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
-/** Opening screen: a tally that counts to 100, then lifts away. */
-export function Loader({ ready, onDone }: { ready: boolean; onDone: () => void }) {
-  const [n, setN] = useState(0);
-  const done = useRef(false);
-  useEffect(() => {
-    let raf = 0;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / 800);
-      const cap = ready ? 100 : 90;
-      const next = Math.round(Math.min(cap, t * 100));
-      setN((v) => Math.max(v, next));
-      // Stop once it reaches its cap; a new `ready` restarts it
-      if (next < cap) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [ready]);
-  useEffect(() => {
-    if (n >= 100 && !done.current) {
-      done.current = true;
-      const id = setTimeout(onDone, 150);
-      return () => clearTimeout(id);
-    }
-  }, [n, onDone]);
-  return (
-    <div className={`loader ${n >= 100 ? "is-done" : ""}`} role="status" aria-label="Loading">
-      <div className="loader-in">
-        <span className="loader-label">Reconciling</span>
-        <span className="loader-num mono">{String(n).padStart(3, "0")}</span>
-        <span className="loader-line">
-          <span style={{ transform: `scaleX(${n / 100})` }} />
-        </span>
-        <span className="loader-foot mono">Dr = Cr</span>
-      </div>
-    </div>
-  );
-}
-
-/** A soft ring that trails the pointer on desktop. */
 // Elements whose text gets the lens
 const TEXT = "h1, h2, h3, h4, p, li, dt, dd, span, b, em, td, th, label, .eyebrow, .b-eyebrow, .b-label, .tile-kind, .contact-mail";
 
