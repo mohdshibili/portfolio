@@ -24,12 +24,6 @@ export function Hero() {
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="hero-status" data-enter>
-            <span className="hero-status-dot" aria-hidden="true" />
-            <span>
-              Accounting and Audit Intern at <b>Odify</b>
-            </span>
-          </p>
           <h1 id="hero-title" className="hero-title" data-enter>
             <span className="line">Mohammed</span>
             <span className="line">
