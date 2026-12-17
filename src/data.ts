@@ -9,7 +9,7 @@ export const profile = {
   phone: "+91 8129420018",
   phoneHref: "tel:+918129420018",
   linkedin: "https://www.linkedin.com/in/mohdshibilym/",
-  accamate: "https://accamate.in",
+  accamate: "https://accamate.pages.dev/",
   tagline:
     "ACCA Strategic Professional | Accounting and Audit Intern | Building AI tools for audit and bookkeeping",
   role: "Accounting and Audit Intern at Odify Corporate Advisory",
@@ -91,7 +91,7 @@ export type Project = {
   result?: string;
   tags: string[];
   link?: { href: string; label: string };
-  mock: "backlog" | "auditiq" | "agents" | "accamate" | "signsafe" | "support" | "club";
+  mock: "backlog" | "auditiq" | "ledgr" | "agents" | "accamate" | "signsafe" | "support" | "club";
 };
 
 export const projects: Project[] = [
@@ -106,35 +106,45 @@ export const projects: Project[] = [
     mock: "backlog",
   },
   {
-    no: "02", label: "Gemini app", short: "Paste a journal entry. Get the IFRS standard, a verdict and the corrected entry.",
-    title: "AuditIQ",
-    kind: "AI journal entry auditor · Google Gemini",
+    no: "02", label: "Live app", short: "A senior audit desk: in-depth IFRS briefings and journal reviews with audit procedures.",
+    title: "Auditor AI",
+    kind: "IFRS briefings and journal review · Google Gemini",
     summary:
-      "Paste a journal entry, get a verdict with no login. AuditIQ names the IFRS standards that apply, the accounts affected, whether the entry is right, and the corrected entry when it is not.",
-    tags: ["IFRS", "Double entry", "Gemini", "Prompt design"],
+      "Pick any IFRS standard for a full technical briefing: scope, recognition, measurement, disclosure, judgements and audit points. Or paste journal entries and a scenario and get a review the way a senior audit manager would do it.",
+    tags: ["IFRS", "Journal review", "Gemini"],
+    link: { href: "https://auditorai.pages.dev/", label: "Open Auditor AI" },
     mock: "auditiq",
   },
   {
-    no: "03", label: "AI agents", short: "Agents that prepare the books from a folder of documents, then audit them for errors and fraud.",
+    no: "03", label: "Live app", short: "IFRS bookkeeping in the browser: double-entry journal, financial statements and AI insights.",
+    title: "Ledgr",
+    kind: "AI-assisted IFRS bookkeeping · Google Gemini",
+    summary:
+      "Set up a company with an IFRS-aligned chart of accounts, or start from a sample company with a year of posted journals. Ledgr keeps the double-entry journal, produces IFRS financial statements and adds Gemini-powered insights, all in the browser.",
+    tags: ["IFRS", "Double entry", "Statements"],
+    link: { href: "https://ledgrai.pages.dev/", label: "Open Ledgr" },
+    mock: "ledgr",
+  },
+  {
+    no: "04", label: "Live app", short: "An AI study assistant for ACCA: study planner, practice tests and tutoring in 40 languages.",
+    title: "AccaMate",
+    kind: "AI study assistant for ACCA students",
+    summary:
+      "A personal study companion for ACCA exams: instant answers to accounting questions, a study planner, practice tests and AI tutoring across every ACCA paper, in English and 39 more languages.",
+    tags: ["ACCA", "AI tutoring", "Practice tests"],
+    link: { href: "https://accamate.pages.dev/", label: "Open AccaMate" },
+    mock: "accamate",
+  },
+  {
+    no: "05", label: "AI agents", short: "Agents that prepare the books from a folder of documents, then audit them for errors and fraud.",
     title: "Agentic bookkeeping and audit",
     kind: "React UI on an adapted mini-harness agent framework",
     summary:
       "Drop bank statements, invoices and support into a folder. In bookkeeping mode agents prepare a full set of statements. In audit mode they test the same population for errors, mistakes and signs of fraud. Accounting logic checked by hand.",
-    tags: ["Agentic AI", "System prompts", "Fraud tests", "React"],
+    tags: ["Agentic AI", "System prompts", "Fraud tests"],
     mock: "agents",
-  },
-  {
-    no: "04", label: "Study platform", short: "Question bank, exam tracker and forum for ACCA students, in one place.",
-    title: "AccaMate",
-    kind: "Study platform for ACCA students",
-    summary:
-      "One place for ACCA candidates instead of separate tools: a question bank and quizzes, a progress and exam tracker, and a community forum, all laid out to the ACCA syllabus.",
-    tags: ["Product design", "Full stack", "ACCA syllabus"],
-    link: { href: "https://accamate.in", label: "Visit accamate.in" },
-    mock: "accamate",
-  },
-  {
-    no: "05", label: "Enterprise", short: "My Udyam-registered software services business, backed by AWS and Azure credits.",
+  },  {
+    no: "06", label: "Enterprise", short: "My Udyam-registered software services business, backed by AWS and Azure credits.",
     title: "SignSafe",
     kind: "Udyam-registered software services enterprise",
     summary:
@@ -143,7 +153,7 @@ export const projects: Project[] = [
     mock: "signsafe",
   },
   {
-    no: "06", label: "SaaS product", short: "Support agents that answer in Hinglish and Tanglish from a business's own documents.",
+    no: "07", label: "SaaS product", short: "Support agents that answer in Hinglish and Tanglish from a business's own documents.",
     title: "Multilingual AI support",
     kind: "Multi-tenant SaaS",
     summary:
@@ -152,7 +162,7 @@ export const projects: Project[] = [
     mock: "support",
   },
   {
-    no: "07", label: "Web app", short: "Who has paid, who owes and the total, for a 50-member football club.",
+    no: "08", label: "Web app", short: "Who has paid, who owes and the total, for a 50-member football club.",
     title: "Club payments tracker",
     kind: "Web app for a 50-member football club",
     summary:

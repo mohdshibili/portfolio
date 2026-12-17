@@ -40,7 +40,7 @@ function AuditIQ() {
   return (
     <div className="mock">
       <div className="mock-bar">
-        <span>AuditIQ</span>
+        <span>Auditor AI</span>
         <span className="mock-pill is-bad">Entry incorrect</span>
       </div>
       <div className="mock-je">
@@ -96,7 +96,7 @@ function AccaMate() {
   return (
     <div className="mock">
       <div className="mock-bar">
-        <span>accamate.in</span>
+        <span>accamate.pages.dev</span>
         <span className="mock-pill">SBR · Q 14 of 40</span>
       </div>
       <p className="mock-q">A parent acquires 80% of a subsidiary. Non-controlling interest is measured at fair value. Which is correct?</p>

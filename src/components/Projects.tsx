@@ -12,7 +12,9 @@ import "./projects.css";
 */
 
 const featured = projects[0];
-const rest = projects.slice(1);
+// Live apps get their own row; the rest sit below in a tighter grid
+const live = projects.slice(1).filter((p) => p.link);
+const rest = projects.slice(1).filter((p) => !p.link);
 
 const featuredStats = [
   { value: "700–900", label: "Records" },
@@ -49,6 +51,40 @@ function Badge() {
   );
 }
 
+function Tile({ p, tone }: { p: (typeof projects)[number]; tone: "light" | "dark" }) {
+  const Tag = p.link ? "a" : "article";
+  const linkProps = p.link
+    ? { href: p.link.href, target: "_blank", rel: "noreferrer", "aria-label": `${p.link.label} (opens in a new tab)` }
+    : {};
+  return (
+    <Tag className={`tile tile-${tone} grid-tile${p.link ? " is-link" : ""}`} {...linkProps}>
+      <div className="feature-head">
+        <span className="mono tile-no">{p.no}</span>
+        <span className="tile-kind">
+          {p.link && <span className="live-dot" aria-hidden="true" />}
+          {p.label}
+        </span>
+      </div>
+      <h3>{p.title}</h3>
+      <p className="grid-sum">{p.short}</p>
+      {p.link ? (
+        <span className="tile-url mono">{p.link.href.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+      ) : (
+        <div className="tags">
+          {p.tags.slice(0, 3).map((t) => (
+            <span key={t}>{t}</span>
+          ))}
+        </div>
+      )}
+      {p.link && (
+        <span className="tile-go" aria-hidden="true">
+          <Arrow />
+        </span>
+      )}
+    </Tag>
+  );
+}
+
 export default function Projects() {
   return (
     <section className="projects" id="projects" aria-labelledby="proj-title">
@@ -70,7 +106,7 @@ export default function Projects() {
               </a>
               <a className="pill pill-line" href={profile.accamate} target="_blank" rel="noreferrer">
                 <span className="pill-dot" />
-                Visit accamate.in
+                Open AccaMate
               </a>
             </div>
           </div>
@@ -98,34 +134,16 @@ export default function Projects() {
           <Badge />
         </div>
 
-        <div className="bento-grid">
-          {rest.map((p, i) => {
-            const tone = i % 2 === 0 ? "light" : "dark";
-            const Tag = p.link ? "a" : "article";
-            const linkProps = p.link ? { href: p.link.href, target: "_blank", rel: "noreferrer" } : {};
-            return (
-              <Tag key={p.no} className={`tile tile-${tone} grid-tile${p.link ? " is-link" : ""}`} {...linkProps}>
-                <div className="feature-head">
-                  <span className="mono tile-no">{p.no}</span>
-                  <span className="tile-kind">{p.label}</span>
-                </div>
-                <h3>{p.title}</h3>
-                <p className="grid-sum">{p.short}</p>
-                <div className="tags">
-                  {p.tags.slice(0, 3).map((t) => (
-                    <span key={t}>{t}</span>
-                  ))}
-                </div>
-                {p.link && (
-                  <span className="tile-go" aria-hidden="true">
-                    <Arrow />
-                  </span>
-                )}
-              </Tag>
-            );
-          })}
+        <div className="bento-grid grid-live">
+          {live.map((p, i) => (
+            <Tile key={p.no} p={p} tone={i % 2 === 0 ? "dark" : "light"} />
+          ))}
         </div>
-
+        <div className="bento-grid grid-more">
+          {rest.map((p, i) => (
+            <Tile key={p.no} p={p} tone={i % 2 === 0 ? "light" : "dark"} />
+          ))}
+        </div>
         <a className="tile grid-cta is-link" href={`mailto:${profile.email}`}>
           <span className="cta-k mono">Next</span>
           <h3>Got a finance task that eats your week?</h3>

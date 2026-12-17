@@ -934,3 +934,63 @@ body.is-entered [data-enter] {
     opacity: 0;
   }
 }
+/* ---------- Projects: live apps row + the rest ---------- */
+.grid-more {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.grid-more .grid-tile {
+  min-height: 230px;
+}
+.grid-more .grid-tile h3 {
+  font-size: 22px;
+}
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #f2f2f2;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14);
+  vertical-align: 1px;
+}
+.tile-url {
+  align-self: end;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: #a3a3a3;
+  padding-right: 60px;
+}
+.grid-live .grid-tile.is-link .tile-go {
+  top: auto;
+  bottom: 22px;
+}
+.grid-live .grid-tile.is-link .tile-kind {
+  padding-right: 0;
+}
+@media (max-width: 1100px) {
+  .grid-more {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .grid-more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tile-url {
+    display: block;
+    margin-top: 12px;
+  }
+  .grid-live .grid-tile.is-link .tile-go {
+    bottom: 16px;
+    top: auto;
+  }
+}
+@media (max-width: 900px) {
+  .grid-more .grid-tile {
+    min-height: 0;
+  }
+  .tile-url {
+    align-self: flex-start;
+  }
+}

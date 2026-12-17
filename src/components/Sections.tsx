@@ -113,7 +113,7 @@ export function Contact() {
           <li>
             <span className="muted small">Study platform</span>
             <a href={profile.accamate} target="_blank" rel="noreferrer">
-              accamate.in
+              accamate.pages.dev
             </a>
           </li>
           <li>
