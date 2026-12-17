@@ -1172,3 +1172,38 @@ body.is-entered [data-enter] {
   position: relative;
   z-index: 3;
 }
+/* Status chip: no ring around the dot (it ran into the chip's border).
+   The dot itself breathes, and the glow stays well inside the padding. */
+.hero-status {
+  padding-left: 16px;
+  gap: 11px;
+}
+.hero-status-dot::after {
+  display: none;
+}
+.hero-status-dot {
+  width: 7px;
+  height: 7px;
+  box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.35);
+  animation: status-breathe 2.4s ease-in-out infinite;
+}
+@keyframes status-breathe {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0);
+  }
+}
+/* Toolbar dot: same quiet style, no outer ring */
+.tb-dot {
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-status-dot {
+    animation: none;
+  }
+}
