@@ -11,7 +11,7 @@ const browser = await puppeteer.launch({
 });
 const page = await browser.newPage();
 await page.setViewport({ width: 1440, height: 900 });
-await page.goto("http://localhost:5173/", { waitUntil: "networkidle0" });
+await page.goto("http://localhost:5180/", { waitUntil: "networkidle0" });
 await page.waitForFunction(() => document.body.classList.contains("is-entered"), { timeout: 15000 });
 await page.evaluate(() => document.querySelector("#about").scrollIntoView());
 await new Promise((r) => setTimeout(r, 1200));

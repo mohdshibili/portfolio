@@ -13,7 +13,7 @@ const browser = await puppeteer.launch({
 for (const w of widths.length ? widths : [320, 355, 390]) {
   const page = await browser.newPage();
   await page.setViewport({ width: w, height: 800, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
-  await page.goto("http://localhost:5173/", { waitUntil: "networkidle0" });
+  await page.goto("http://localhost:5180/", { waitUntil: "networkidle0" });
   await page.waitForFunction(() => document.body.classList.contains("is-entered"), { timeout: 15000 });
   await new Promise((r) => setTimeout(r, 1500));
   const res = await page.evaluate(() => {

@@ -1,9 +1,9 @@
-﻿import puppeteer from "puppeteer-core"; import os from "node:os"; import path from "node:path";
+import puppeteer from "puppeteer-core"; import os from "node:os"; import path from "node:path";
 const out = process.argv[2];
 const b = await puppeteer.launch({ executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", headless: true, userDataDir: path.join(os.tmpdir(), "chr-ho-" + Date.now()) });
 const p = await b.newPage(); await p.setViewport({ width: 1440, height: 900 });
 await p.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "no-preference" }]);
-await p.goto("http://localhost:5173/", { waitUntil: "domcontentloaded" });
+await p.goto("http://localhost:5180/", { waitUntil: "domcontentloaded" });
 await p.waitForSelector(".ascii-intro", { timeout: 15000 });
 const box = await p.evaluate(() => { const r = document.querySelector(".hero-portrait").getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
 console.log("portrait box", JSON.stringify(box));

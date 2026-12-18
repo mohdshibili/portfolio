@@ -1,7 +1,7 @@
-﻿import puppeteer from "puppeteer-core"; import os from "node:os"; import path from "node:path";
+import puppeteer from "puppeteer-core"; import os from "node:os"; import path from "node:path";
 const b = await puppeteer.launch({ executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", headless: true, userDataDir: path.join(os.tmpdir(), "chr-cl-" + Date.now()) });
 const p = await b.newPage(); await p.setViewport({ width: 1440, height: 900 });
-await p.goto("http://localhost:5173/", { waitUntil: "networkidle0" });
+await p.goto("http://localhost:5180/", { waitUntil: "networkidle0" });
 await p.waitForFunction(() => document.body.classList.contains("is-entered")); await new Promise((r) => setTimeout(r, 1500));
 const spots = [[700, 780, "empty hero"], [300, 300, "heading"]];
 let i = 0;

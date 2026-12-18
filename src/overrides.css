@@ -1211,3 +1211,16 @@ body.is-entered [data-enter] {
 html {
   scrollbar-gutter: stable;
 }
+
+/* Five live apps: a 6-column grid, 3 tiles on the first row and 2 wide tiles on the second */
+@media (min-width: 1101px) {
+  .grid-live {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .grid-live > .grid-tile {
+    grid-column: span 2;
+  }
+  .grid-live > .grid-tile:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}

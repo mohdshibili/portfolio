@@ -145,7 +145,17 @@ export const projects: Project[] = [
     link: { href: "https://www.signsafe.in/", label: "Open SignSafe" },
     mock: "signsafe",
   },  {
-    no: "06", label: "AI agents", short: "Agents that prepare the books from a folder of documents, then audit them for errors and fraud.",
+    no: "06", label: "Live app", short: "Interview practice with a live AI interviewer: paste the job and your CV, then get scored feedback.",
+    title: "Vantage Interview Studio",
+    kind: "Live AI interview practice · Gemini Live",
+    summary:
+      "Practise for an internship, trainee or first-job interview. Paste the job description and your CV, pick an interviewer such as an audit manager, and a lip-synced AI interviewer asks the questions real interviewers ask. It tracks eye contact and confidence on camera, then gives hiring-committee style feedback.",
+    tags: ["Gemini Live", "Interview practice", "Feedback"],
+    link: { href: "https://interviewme.pages.dev/", label: "Open Vantage" },
+    mock: "agents",
+  },
+  {
+    no: "07", label: "AI agents", short: "Agents that prepare the books from a folder of documents, then audit them for errors and fraud.",
     title: "Agentic bookkeeping and audit",
     kind: "React UI on an adapted mini-harness agent framework",
     summary:
@@ -153,7 +163,7 @@ export const projects: Project[] = [
     tags: ["Agentic AI", "System prompts", "Fraud tests"],
     mock: "agents",
   },  {
-    no: "07", label: "SaaS product", short: "Support agents that answer in Hinglish and Tanglish from a business's own documents.",
+    no: "08", label: "SaaS product", short: "Support agents that answer in Hinglish and Tanglish from a business's own documents.",
     title: "Multilingual AI support",
     kind: "Multi-tenant SaaS",
     summary:
@@ -162,7 +172,7 @@ export const projects: Project[] = [
     mock: "support",
   },
   {
-    no: "08", label: "Web app", short: "Who has paid, who owes and the total, for a 50-member football club.",
+    no: "09", label: "Web app", short: "Who has paid, who owes and the total, for a 50-member football club.",
     title: "Club payments tracker",
     kind: "Web app for a 50-member football club",
     summary:

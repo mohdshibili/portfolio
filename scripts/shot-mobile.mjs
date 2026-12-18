@@ -3,7 +3,7 @@ import puppeteer from "puppeteer-core";
 import os from "node:os";
 import path from "node:path";
 
-const url = process.argv[2] ?? "http://localhost:5173/";
+const url = process.argv[2] ?? "http://localhost:5180/";
 const out = process.argv[3] ?? path.join(os.tmpdir(), "mobile.png");
 const w = Number(process.argv[4] ?? 390), h = Number(process.argv[5] ?? 844);
 const browser = await puppeteer.launch({

@@ -15,7 +15,7 @@ await page.setViewport({ width: w, height: h });
 page.on("console", (m) => (m.type() === "error" || m.type() === "warning") && console.log("console:", m.text()));
 page.on("pageerror", (e) => console.log("pageerror:", e.message));
 page.on("response", (r) => r.url().includes("portrait") && console.log("portrait response:", r.status(), r.url()));
-await page.goto("http://localhost:5173/", { waitUntil: "networkidle0" });
+await page.goto("http://localhost:5180/", { waitUntil: "networkidle0" });
 await page.waitForFunction(() => document.body.classList.contains("is-entered"), { timeout: 15000 }).catch(() => console.log("loader never finished"));
 await new Promise((r) => setTimeout(r, 2500));
 const info = await page.evaluate(() => {

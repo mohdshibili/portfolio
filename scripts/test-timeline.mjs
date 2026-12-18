@@ -14,7 +14,7 @@ const browser = await puppeteer.launch({
 const page = await browser.newPage();
 await page.setViewport({ width: +w, height: +h, isMobile, hasTouch: isMobile, deviceScaleFactor: isMobile ? 2 : 1 });
 await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
-await page.goto("http://localhost:5173/", { waitUntil: "networkidle0" });
+await page.goto("http://localhost:5180/", { waitUntil: "networkidle0" });
 await page.waitForFunction(() => document.body.classList.contains("is-entered"), { timeout: 15000 });
 await page.evaluate(() => document.querySelector("#experience").scrollIntoView());
 await new Promise((r) => setTimeout(r, 1200));

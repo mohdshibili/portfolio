@@ -4,7 +4,7 @@ import puppeteer from "puppeteer-core";
 import os from "node:os";
 import path from "node:path";
 
-const url = process.argv[2] ?? "http://localhost:5173/";
+const url = process.argv[2] ?? "http://localhost:5180/";
 const out = process.argv[3] ?? os.tmpdir();
 const browser = await puppeteer.launch({
   executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",

@@ -1,8 +1,8 @@
-﻿import puppeteer from "puppeteer-core"; import os from "node:os"; import path from "node:path";
+import puppeteer from "puppeteer-core"; import os from "node:os"; import path from "node:path";
 const out = process.argv[2];
 const b = await puppeteer.launch({ executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", headless: true, userDataDir: path.join(os.tmpdir(), "chr-tb-" + Date.now()) });
 const p = await b.newPage(); await p.setViewport({ width: 1440, height: 900 });
-await p.goto("http://localhost:5173/", { waitUntil: "networkidle0" });
+await p.goto("http://localhost:5180/", { waitUntil: "networkidle0" });
 await p.waitForFunction(() => document.body.classList.contains("is-entered")); await new Promise((r) => setTimeout(r, 1500));
 await p.screenshot({ path: path.join(out, "tb-top.png"), clip: { x: 0, y: 0, width: 1440, height: 90 } });
 await p.evaluate(() => window.scrollTo(0, document.getElementById("projects").offsetTop + 200));
@@ -15,7 +15,7 @@ console.log("desktop active:", await p.evaluate(() => document.querySelector(".t
 await p.evaluate(() => window.scrollBy(0, 600)); await new Promise((r) => setTimeout(r, 700));
 console.log("after scroll down:", await p.evaluate(() => document.querySelector(".tb").className));
 const m = await b.newPage(); await m.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
-await m.goto("http://localhost:5173/", { waitUntil: "networkidle0" });
+await m.goto("http://localhost:5180/", { waitUntil: "networkidle0" });
 await m.waitForFunction(() => document.body.classList.contains("is-entered")); await new Promise((r) => setTimeout(r, 1200));
 await m.screenshot({ path: path.join(out, "tb-m.png"), clip: { x: 0, y: 0, width: 390, height: 80 } });
 await m.tap(".tb-menu"); await new Promise((r) => setTimeout(r, 900));
